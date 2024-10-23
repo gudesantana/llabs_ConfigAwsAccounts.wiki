@@ -1,4 +1,4 @@
-**Bem-vindo ao wiki do repositorio!**
+**Bem-vindo ao wiki do repositório!**
 
 Esse repositório ajuda no salvamento do estado do terraform e configurações de conta para os usuários colaborarem entre si com o uso do terraform.
 
@@ -21,7 +21,7 @@ Faça o download do VsCode no endereço "VsCode":https://code.visualstudio.com/d
 
 <img width="72" alt="image" src="https://github.com/user-attachments/assets/c1942320-3162-4210-9eba-0181ff6f04b0">
 * Instalação do AWS CLI:
-Faça o download do  AWS CLI no endereço "AWS CLI":https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html. Instale o pacote conforme a versão do seu sistema operacional.
+Faça o download do AWS CLI no endereço "AWS CLI":https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html. Instale o pacote conforme a versão do seu sistema operacional.
 
 <img width="35" alt="image" src="https://github.com/user-attachments/assets/bd1931ac-58b2-4582-b493-fcb28bee08c6">
 * Instalação do terraform:
@@ -32,7 +32,7 @@ Faça o download do terraform no endereço "Terraform":https://developer.hashico
 * Abra o Vscode e efetue login VsCode para clone e versionamento do código.
 <img width="333" alt="image" src="https://github.com/user-attachments/assets/fce31344-3924-4d54-b046-335313ad1c94">
 
-4 - Clone do repositoria via git.
+4 - Clone do repositório via git.
 
 * Para clonar o repositório, crie uma pasta no seu SO e execute o comando no terminal a partir da pasta que você criou.
 Digite: <pre><code>git clone https://github.com/gudesantana/llabs_hml_account.git</code></pre>
@@ -94,7 +94,7 @@ _Obs.: O workspace default pode ser utilizado, mas por melhores praticas não ir
 
 Para novas estruturas que serão modificadas basta avaliar bem oque esta alterando e se o planejamento informado está correto.
 
-_Obs: Nunca digite o comando terraform com o argumento apply antes de executar o plan para não arriscar implementar uma alteração errônea por acidente. Sempre avalie com terraform plan primeiramente_.
+_Obs.: Nunca digite o comando terraform com o argumento apply antes de executar o plan para não arriscar implementar uma alteração errônea por acidente. Sempre avalie com terraform plan primeiramente_.
 
 Para avaliar a infraestrutura que será criada, execute o seguinte código:
 <pre><code>terraform plan -var-file="<arquivo.tfvars>"</code></pre>
@@ -106,7 +106,7 @@ Após validação da infra a ser criada, execute o comando:
 Nesse repositório, contem os códigos em terraform que parametriza as contas PRD e HML.
 
 7 - Redirecionando o terraform.state.
-Agora iremos redirecionar o terraform state para salvar o estado no bucket criado no repositorio llabs_s3backend. 
+Agora iremos redirecionar o terraform state para salvar o estado no bucket criado no repositório llabs_s3backend. 
 
 * Comente novamente o arquivo <pre><code>version.tf</code></pre>. Edite o arquivo e comente as seguintes linhas deixando exatamente conforme o exemplo abaixo:
 
@@ -123,9 +123,8 @@ Agora iremos redirecionar o terraform state para salvar o estado no bucket criad
 
 Nesse exemplo o bucket usado será o s3-aws-llabs-trf-state-prd.
 O caminho a ser salvo o estado será uma pasta no buket ConfigHmlAccounts/terraform.tfstate
-_Obs: Todo ambiente criado em workspace, cria uma pasta no bucket chamada "env:/". Os Projetos que não foram criados utilizando workspaces (Default) será criado na raiz do bucket._
+_Obs.: Todo ambiente criado em workspace, cria uma pasta no bucket chamada "env:/". Os Projetos que não foram criados utilizando workspaces (Default) será criado na raiz do bucket._
 <img width="223" alt="image" src="https://github.com/user-attachments/assets/ee203375-bb89-4e81-935e-59693c6a552e">
-
 
 * Execute novamente o comando:
 <pre><code>Terraform init</code></pre>
