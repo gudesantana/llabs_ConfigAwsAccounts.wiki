@@ -71,9 +71,12 @@ Repare que a estrutura e dependências necessárias serão configuradas localmen
 <pre><code># *.tfvars</code></pre>
 Se já estiver comentado, deixe como esta.
 <pre><code></code></pre>
+
 * Edite o arquivo 
 <pre><code>accounts_llabs_goodtec_prd.tfvars</code></pre>
+
 e o arquivo 
+
 <pre><code>accounts_llabs_goodtec_hml.tfvars</code></pre>
 Insira os valores que deseja ou deixe o mesmo como esta. Em nosso lab, utilizaremos esses mesmos valores.
 
@@ -89,34 +92,18 @@ Após a criação do Workspace ele já redireciona para o workspace criado. Mesm
 <pre><code>terraform workspace list</code></pre>
 _Obs.: O workspace default pode ser utilizado, mas por melhores praticas não iremos utilizar nesse momento._
 
-6 - Criação da infraestrutura AWS com o terraform
-
-* Criação da nova conta na organização, neste caso a conta llabs-hml.
-
-* Antes de criar a infraestrutura valide primeiramente quais recursos serão criados.
-Preste bem atenção se no plano existe algum argumento de "change" ou "destroy". 
-Se isso ocorrer, valide se esta no workspace correto.
-Para criação de novos ambientes, esses argumentos acima não poderão ser mostrados!
-
-Exemplo:
-<img width="446" alt="image" src="https://github.com/user-attachments/assets/676655b6-b672-41ca-a34e-685ada9f3387">
-_Essa imagem é de exemplo._
-
 Para novas estruturas que serão modificadas basta avaliar bem oque esta alterando e se o planejamento informado está correto.
 
 _Obs: Nunca digite o comando terraform com o argumento apply antes de executar o plan para não arriscar implementar uma alteração errônea por acidente. Sempre avalie com terraform plan primeiramente_.
 
 Para avaliar a infraestrutura que será criada, execute o seguinte código:
-<pre><code>terraform plan -var-file="llabs_hml_account"</code></pre>
+<pre><code>terraform plan -var-file="<arquivo.tfvars>"</code></pre>
 
 Após validação da infra a ser criada, execute o comando:
-<pre><code>terraform apply -var-file="llabs_hml_account"</code></pre>
+<pre><code>terraform apply -var-file="<arquivo.tfvars>"</code></pre>
 
 * Após criação da infraestrutura, valide na AWS se os recursos foram criados conforme esperado.
-Nesse repositório, contem os códigos em terraform que deverá ser criada a conta llabs-hml.
-valide a criação dos recursos na organização:
-Acesse o console da aws, clique no nome do seu user no canto direito superior e vá em organização. Deverá aparecer a seguinte conta criada conforme imagem.
-<img width="478" alt="image" src="https://github.com/user-attachments/assets/32b40a92-bf93-463d-8455-3c35683cdb4c">
+Nesse repositório, contem os códigos em terraform que parametriza as contas PRD e HML.
 
 7 - Redirecionando o terraform.state.
 Agora iremos redirecionar o terraform state para salvar o estado no bucket criado no repositorio llabs_s3backend. 
