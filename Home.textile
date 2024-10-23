@@ -43,6 +43,12 @@ Nesse momento o repositório deverá ser baixado para trabalho no seu repositór
 
 Nosso projeto já se encontra criado, porem mesmo assim segue ajuda para externá-lo a outros projetos.
 
+Navegue entre os workspaces digitando o comando;
+<pre><code>terraform workspace list</code></pre>
+
+Escolha o workspace criado conforme os resultados. Utilize o comando abaixo para selecionar o workspace desejado.
+<pre><code>terraform workspace SELECT <workspace></code></pre>
+
 **Para os passos abaixo, somente se for criar novos ambientes.**
 
 5 - Configurando o terraform, criando workspaces
